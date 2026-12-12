@@ -3,11 +3,12 @@ import * as BugSplatApiClientModule from '../common/client/bugsplat-api-client/b
 import { buildFeedbackJson, postUserFeedback } from './user-feedback';
 
 describe('buildFeedbackJson', () => {
-    it('should produce JSON with title and description', () => {
-        const json = buildFeedbackJson('Login button broken', 'Nothing happens when I tap login');
+    it('should write the group as title, with the description', () => {
+        const json = buildFeedbackJson('Bug', 'Nothing happens when I tap login');
         const parsed = JSON.parse(json);
 
-        expect(parsed.title).toBe('Login button broken');
+        expect(parsed.title).toBe('Bug');
+        expect(parsed.group).toBeUndefined();
         expect(parsed.description).toBe('Nothing happens when I tap login');
     });
 
@@ -57,7 +58,7 @@ describe('postUserFeedback', () => {
             client as any,
             'MyApp',
             '1.0.0',
-            { title: 'Broken UI', description: 'Details here' }
+            { group: 'UX (Menus)', description: 'Details here' }
         );
 
         expect(BugSplatApiClientModule.BugSplatApiClient).toHaveBeenCalledWith(
@@ -67,7 +68,8 @@ describe('postUserFeedback', () => {
         expect(formData.append).toHaveBeenCalledWith('database', 'fred');
         expect(formData.append).toHaveBeenCalledWith('appName', 'MyApp');
         expect(formData.append).toHaveBeenCalledWith('appVersion', '1.0.0');
-        expect(formData.append).toHaveBeenCalledWith('title', 'Broken UI');
+        expect(formData.append).toHaveBeenCalledWith('title', 'UX (Menus)');
+        expect(formData.append).not.toHaveBeenCalledWith('group', jasmine.anything());
         expect(formData.append).toHaveBeenCalledWith('description', 'Details here');
         expect(apiClient.fetch).toHaveBeenCalledWith(
             '/post/feedback/',
@@ -87,7 +89,7 @@ describe('postUserFeedback', () => {
             'MyApp',
             '1.0.0',
             {
-                title: 'With attachment',
+                group: 'With attachment',
                 attachments: [attachment],
             }
         );
@@ -106,7 +108,7 @@ describe('postUserFeedback', () => {
             'MyApp',
             '1.0.0',
             {
-                title: 'Hello',
+                group: 'Hello',
                 user: 'jane',
                 email: 'jane@example.com',
                 appKey: 'pro-tier',
@@ -124,7 +126,7 @@ describe('postUserFeedback', () => {
         apiClient.fetch.and.resolveTo({ status: 429 });
 
         await expectAsync(
-            postUserFeedback(client as any, 'MyApp', '1.0.0', { title: 'Hello' })
+            postUserFeedback(client as any, 'MyApp', '1.0.0', { group: 'Hello' })
         ).toBeRejectedWith(jasmine.objectContaining({
             name: BugSplatRateLimitError.name,
             isRateLimitError: true,

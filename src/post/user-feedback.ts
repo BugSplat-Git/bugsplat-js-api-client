@@ -7,7 +7,11 @@ import {
 import { CrashPostClient } from './crash-post-client';
 
 export interface UserFeedbackOptions {
-    title: string;
+    /**
+     * The group to file the feedback under, such as "Bug", "Friction", "Configuration" or "Idea",
+     * or a narrower one such as "UX (Menus)". Put the specifics of one report in `description`.
+     */
+    group: string;
     description?: string;
     user?: string;
     email?: string;
@@ -27,16 +31,17 @@ export interface PostUserFeedbackResponse {
     current_server_time?: number;
 }
 
-export function buildFeedbackJson(title: string, description?: string): string {
+export function buildFeedbackJson(group: string, description?: string): string {
     return JSON.stringify({
-        title,
+        // The server reads the group from the "title" key
+        title: group,
         description: description ?? '',
     });
 }
 
 /**
  * Posts user feedback via multipart FormData to `/post/feedback/`.
- * The server packages title/description as feedback.json and zips attachments.
+ * The server packages group/description as feedback.json and zips attachments.
  * Prefer this over the S3 crash-post path to avoid browser CORS issues.
  */
 export async function postUserFeedback(
@@ -52,7 +57,8 @@ export async function postUserFeedback(
     formData.append('database', client.database);
     formData.append('appName', application);
     formData.append('appVersion', version);
-    formData.append('title', options.title);
+    // The server reads the group from the "title" form field
+    formData.append('title', options.group);
 
     if (options.description != null) {
         formData.append('description', options.description);
