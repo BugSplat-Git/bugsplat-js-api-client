@@ -22,7 +22,7 @@ describe('postUserFeedback', () => {
       application,
       version,
       {
-        title: 'js-api-client e2e feedback',
+        group: 'js-api-client e2e feedback',
         description: 'Verifies multipart form post with attachments',
         user: 'e2e-user',
         email: 'e2e@bugsplat.com',
