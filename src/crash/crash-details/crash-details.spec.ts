@@ -54,4 +54,13 @@ describe('createCrashDetails', () => {
     expect(result.comments).toEqual('');
     expect(result.description).toEqual('');
   });
+
+  it('should default environment to empty string when the server omits it', () => {
+    const options: any = createFakeCrashApiResponse();
+    delete options.environment;
+
+    const result = createCrashDetails(options);
+
+    expect(result.environment).toEqual('');
+  });
 });
