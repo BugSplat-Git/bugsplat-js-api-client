@@ -1,4 +1,4 @@
-import { CrashStatus, ReportKind } from '@crash';
+import { CrashStatus } from '@crash';
 import { safeParseJson } from '../../common/parse';
 
 interface CrashData {
@@ -22,9 +22,6 @@ interface CrashData {
   skComments: string;
   exceptionCode: string;
   exceptionMessage: string;
-  /** OS and hardware the application ran on (9.x clients); empty otherwise. */
-  environment: string;
-  reportKind: ReportKind;
 }
 
 interface CrashDataWithMappedProperties extends CrashData {
@@ -33,6 +30,7 @@ interface CrashDataWithMappedProperties extends CrashData {
   stackKeyId: number;
   comments: string;
   ipAddress: string;
+  environment: string;
   attributes: Record<string, unknown>;
 }
 
@@ -42,6 +40,8 @@ export interface CrashesApiResponseRow extends CrashData {
   stackKeyId: string;
   Comments: string;
   IpAddress: string;
+  /** Missing from servers and reports that predate the environment column. */
+  environment?: string;
   attributes?: string;
 }
 
@@ -100,7 +100,6 @@ export class CrashesApiRow implements CrashDataWithMappedProperties {
   exceptionCode: string;
   exceptionMessage: string;
   environment: string;
-  reportKind: ReportKind;
   attributes: Record<string, unknown>;
 
   constructor(rawApiRow: CrashesApiResponseRow) {
@@ -130,7 +129,6 @@ export class CrashesApiRow implements CrashDataWithMappedProperties {
     this.exceptionCode = rawApiRow.exceptionCode;
     this.exceptionMessage = rawApiRow.exceptionMessage;
     this.environment = rawApiRow.environment || '';
-    this.reportKind = (rawApiRow.reportKind || '') as ReportKind;
     this.attributes = safeParseJson(rawApiRow.attributes);
 
     Object.freeze(this);

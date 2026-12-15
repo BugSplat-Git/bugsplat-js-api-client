@@ -24,13 +24,6 @@ export enum DefectTrackerType {
   Favro = 'Favro',
 }
 
-/**
- * What kind of report a row is (bugsplat-native 9.x): a crash, a hang the watchdog dumped,
- * a non-fatal capture, a client-generated structured report, or user feedback.
- * Empty for reports from clients that predate the field; treat as 'crash'.
- */
-export type ReportKind = 'crash' | 'hang' | 'capture' | 'structured' | 'feedback' | '';
-
 export enum CrashStatus {
   Open = 0,
   Closed = 1,
@@ -55,7 +48,7 @@ export interface CrashDetails {
   dumpfile: string;
   dumpfileSize: number;
   email: string;
-  /** OS and hardware the application ran on, e.g. 'Windows 11 10.0.26200 x64' (9.x clients). */
+  /** Runtime environment the SDK reported, e.g. 'Windows 11 24H2 x64' or 'Node.js 24.1.0 macOS arm64'; empty when it sent none. */
   environment: string;
   events: Array<Event>;
   exceptionCode: string;
@@ -67,7 +60,6 @@ export interface CrashDetails {
   platform: string;
   previousCrashId: number;
   processor: string;
-  reportKind: ReportKind;
   status: CrashStatus;
   stackKey: string;
   stackKeyComment: string;
@@ -105,7 +97,6 @@ export function createCrashDetails(options: CrashDetailsRawResponse): CrashDetai
   const ipAddress = defaultToEmptyString(options.ipAddress, 'options.ipAddress');
   const platform = defaultToEmptyString(options.platform, 'options.platform');
   const processor = defaultToEmptyString(options.processor, 'options.processor');
-  const reportKind = defaultToEmptyString(options.reportKind, 'options.reportKind') as ReportKind;
   const stackKey = defaultToEmptyString(options.stackKey, 'options.stackKey');
   const stackKeyComment = defaultToEmptyString(options.stackKeyComment, 'options.stackKeyComment');
   const stackKeyDefectLabel = defaultToEmptyString(options.stackKeyDefectLabel, 'options.stackKeyDefectLabel');
@@ -144,7 +135,6 @@ export function createCrashDetails(options: CrashDetailsRawResponse): CrashDetai
     ipAddress,
     platform,
     processor,
-    reportKind,
     status,
     stackKey,
     stackKeyComment,

@@ -29,7 +29,6 @@ export const createFakeCrashApiResponse = () => ({
     platform: 'NES',
     previousCrashId: 998,
     processor: 'Pentium 4',
-    reportKind: 'hang',
     status: CrashStatus.Open,
     stackKey: 'myConsoleCrasher(1337)',
     stackKeyComment: 'hello world!',

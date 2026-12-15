@@ -24,5 +24,4 @@ export type CrashesColumn =
   | 'fileName'
   | 'lineNumber'
   | 'environment'
-  | 'reportKind'
   | 'attachments';
