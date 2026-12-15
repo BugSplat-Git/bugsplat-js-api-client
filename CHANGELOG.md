@@ -1,3 +1,20 @@
+# [16.0.0](https://github.com/BugSplat-Git/bugsplat-js-api-client/compare/v15.8.0...v16.0.0) (2026-12-15)
+
+
+* feat!: rename UserFeedbackOptions.title to group ([#184](https://github.com/BugSplat-Git/bugsplat-js-api-client/issues/184)) ([2aadc95](https://github.com/BugSplat-Git/bugsplat-js-api-client/commit/2aadc9587ff78b57ead4f8bdb747e8c4a5a339c8))
+
+
+### BREAKING CHANGES
+
+* `UserFeedbackOptions.title` is now `UserFeedbackOptions.group`. Pass `group` where you passed `title` to `postUserFeedback`.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+* feat: send the feedback group as group, not title
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01KepLhxeGV8ZuHjQDzeS3fR
+
 # [15.8.0](https://github.com/BugSplat-Git/bugsplat-js-api-client/compare/v15.7.0...v15.8.0) (2026-10-05)
 
 
