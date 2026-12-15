@@ -18,6 +18,7 @@ export const createFakeCrashApiResponse = () => ({
     dumpfile: '💩',
     dumpfileSize: 42,
     email: 'bobby@newayz.net',
+    environment: 'Windows 11 10.0.26200 x64',
     events: createFakeEvents([EventType.Comment]),
     exceptionCode: '0010',
     exceptionMessage: 'u dun goofd',

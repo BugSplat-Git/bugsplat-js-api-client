@@ -49,6 +49,8 @@ export interface CrashDetails {
   dumpfile: string;
   dumpfileSize: number;
   email: string;
+  /** Runtime environment the SDK reported, e.g. 'Windows 11 24H2 x64' or 'Node.js 24.1.0 macOS arm64'; empty when it sent none. */
+  environment: string;
   events: Array<Event>;
   exceptionCode: string;
   exceptionMessage: string;
@@ -90,6 +92,7 @@ export function createCrashDetails(options: CrashDetailsRawResponse): CrashDetai
   const description = defaultToEmptyString(options.description, 'options.description');
   const dumpfile = defaultToEmptyString(options.dumpfile, 'options.dumpfile');
   const email = defaultToEmptyString(options.email, 'options.email');
+  const environment = defaultToEmptyString(options.environment, 'options.environment');
   const exceptionCode = defaultToEmptyString(options.exceptionCode, 'options.exceptionCode');
   const exceptionMessage = defaultToEmptyString(options.exceptionMessage, 'options.exceptionMessage');
   const ipAddress = defaultToEmptyString(options.ipAddress, 'options.ipAddress');
@@ -127,6 +130,7 @@ export function createCrashDetails(options: CrashDetailsRawResponse): CrashDetai
     description,
     dumpfile,
     email,
+    environment,
     exceptionCode,
     exceptionMessage,
     ipAddress,

@@ -30,6 +30,7 @@ interface CrashDataWithMappedProperties extends CrashData {
   stackKeyId: number;
   comments: string;
   ipAddress: string;
+  environment: string;
   attributes: Record<string, unknown>;
 }
 
@@ -39,6 +40,8 @@ export interface CrashesApiResponseRow extends CrashData {
   stackKeyId: string;
   Comments: string;
   IpAddress: string;
+  /** Missing from servers and reports that predate the environment column. */
+  environment?: string;
   attributes?: string;
 }
 
@@ -96,6 +99,7 @@ export class CrashesApiRow implements CrashDataWithMappedProperties {
   skComments: string;
   exceptionCode: string;
   exceptionMessage: string;
+  environment: string;
   attributes: Record<string, unknown>;
 
   constructor(rawApiRow: CrashesApiResponseRow) {
@@ -124,6 +128,7 @@ export class CrashesApiRow implements CrashDataWithMappedProperties {
     this.skComments = rawApiRow.skComments;
     this.exceptionCode = rawApiRow.exceptionCode;
     this.exceptionMessage = rawApiRow.exceptionMessage;
+    this.environment = rawApiRow.environment || '';
     this.attributes = safeParseJson(rawApiRow.attributes);
 
     Object.freeze(this);
