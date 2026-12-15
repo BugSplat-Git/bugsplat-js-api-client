@@ -3,12 +3,12 @@ import * as BugSplatApiClientModule from '../common/client/bugsplat-api-client/b
 import { buildFeedbackJson, postUserFeedback } from './user-feedback';
 
 describe('buildFeedbackJson', () => {
-    it('should write the group as title, with the description', () => {
+    it('should write the group and the description', () => {
         const json = buildFeedbackJson('Bug', 'Nothing happens when I tap login');
         const parsed = JSON.parse(json);
 
-        expect(parsed.title).toBe('Bug');
-        expect(parsed.group).toBeUndefined();
+        expect(parsed.group).toBe('Bug');
+        expect(parsed.title).toBeUndefined();
         expect(parsed.description).toBe('Nothing happens when I tap login');
     });
 
@@ -16,7 +16,7 @@ describe('buildFeedbackJson', () => {
         const json = buildFeedbackJson('Crash on startup');
         const parsed = JSON.parse(json);
 
-        expect(parsed.title).toBe('Crash on startup');
+        expect(parsed.group).toBe('Crash on startup');
         expect(parsed.description).toBe('');
     });
 
@@ -24,7 +24,7 @@ describe('buildFeedbackJson', () => {
         const json = buildFeedbackJson('Error <"test"> & \'more\'', 'Use <b>bold</b> & "quotes"');
         const parsed = JSON.parse(json);
 
-        expect(parsed.title).toBe('Error <"test"> & \'more\'');
+        expect(parsed.group).toBe('Error <"test"> & \'more\'');
         expect(parsed.description).toBe('Use <b>bold</b> & "quotes"');
     });
 
@@ -68,8 +68,8 @@ describe('postUserFeedback', () => {
         expect(formData.append).toHaveBeenCalledWith('database', 'fred');
         expect(formData.append).toHaveBeenCalledWith('appName', 'MyApp');
         expect(formData.append).toHaveBeenCalledWith('appVersion', '1.0.0');
-        expect(formData.append).toHaveBeenCalledWith('title', 'UX (Menus)');
-        expect(formData.append).not.toHaveBeenCalledWith('group', jasmine.anything());
+        expect(formData.append).toHaveBeenCalledWith('group', 'UX (Menus)');
+        expect(formData.append).not.toHaveBeenCalledWith('title', jasmine.anything());
         expect(formData.append).toHaveBeenCalledWith('description', 'Details here');
         expect(apiClient.fetch).toHaveBeenCalledWith(
             '/post/feedback/',

@@ -33,8 +33,7 @@ export interface PostUserFeedbackResponse {
 
 export function buildFeedbackJson(group: string, description?: string): string {
     return JSON.stringify({
-        // The server reads the group from the "title" key
-        title: group,
+        group,
         description: description ?? '',
     });
 }
@@ -57,8 +56,7 @@ export async function postUserFeedback(
     formData.append('database', client.database);
     formData.append('appName', application);
     formData.append('appVersion', version);
-    // The server reads the group from the "title" form field
-    formData.append('title', options.group);
+    formData.append('group', options.group);
 
     if (options.description != null) {
         formData.append('description', options.description);
