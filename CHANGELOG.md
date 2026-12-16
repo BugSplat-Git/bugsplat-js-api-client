@@ -1,3 +1,10 @@
+# [16.1.0](https://github.com/BugSplat-Git/bugsplat-js-api-client/compare/v16.0.0...v16.1.0) (2026-12-16)
+
+
+### Features
+
+* **crash:** environment on CrashDetails and CrashesApiRow ([#181](https://github.com/BugSplat-Git/bugsplat-js-api-client/issues/181)) ([96a2cb4](https://github.com/BugSplat-Git/bugsplat-js-api-client/commit/96a2cb41f31b01362b65b1d68efe862fd0f2d733)), closes [#73](https://github.com/BugSplat-Git/bugsplat-js-api-client/issues/73)
+
 # [16.0.0](https://github.com/BugSplat-Git/bugsplat-js-api-client/compare/v15.8.0...v16.0.0) (2026-12-15)
 
 
